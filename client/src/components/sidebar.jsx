@@ -1,49 +1,30 @@
 import { NavLink } from "react-router-dom";
+import { FaHome, FaChalkboardTeacher } from "react-icons/fa";
 
-export default function Sidebar() {
-  const menus = [
-    {
-      name: "Dashboard",
-      path: "/",
-    },
-    {
-      name: "Class",
-      path: "/users",
-    },
-    {
-      name: "Students",
-      path: "/students",
-    },
-    {
-      name: "Teacher",
-      path: "/Teacher",
-    },
-  ];
-
+const Sidebar = () => {
   return (
-    <aside className="w-64 bg-slate-900 text-white h-screen">
-      <div className="h-16 flex items-center justify-center border-b border-slate-700">
-        <h1 className="text-2xl font-bold">Admin</h1>
-      </div>
+    <div className="w-64 h-screen bg-slate-900 text-white">
+      <h1 className="text-2xl font-bold p-5">School</h1>
 
-      <nav className="p-4 space-y-2">
-        {menus.map((menu) => (
-          <NavLink
-            key={menu.name}
-            to={menu.path}
-            className={({ isActive }) =>
-              `flex items-center gap-3 p-3 rounded-lg transition ${
-                isActive
-                  ? "bg-blue-600"
-                  : "hover:bg-slate-800"
-              }`
-            }
-          >
-            {menu.icon}
-            {menu.name}
-          </NavLink>
-        ))}
+      <nav className="flex flex-col">
+        <NavLink
+          to="/dashboard"
+          className="px-5 py-3 hover:bg-slate-700"
+        >
+          <FaHome className="inline mr-2" />
+          Dashboard
+        </NavLink>
+
+        <NavLink
+          to="/teachers"
+          className="px-5 py-3 hover:bg-slate-700"
+        >
+          <FaChalkboardTeacher className="inline mr-2" />
+          Teachers
+        </NavLink>
       </nav>
-    </aside>
+    </div>
   );
-}
+};
+
+export default Sidebar;
